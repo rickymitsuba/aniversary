@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy First Anniversary - Shupu & Bijoo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --wine: #722F37;
+    --wine-dark: #4A1C23;
+    --wine-deeper: #32101A;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --gold-dim: rgba(201,169,110,0.4);
+    --cream: #FDF8F0;
+    --cream-dark: #F5EDE0;
+    --rose-light: #F2D7D7;
+    --blush: #F9E8E0;
+    --text-on-cream: #2A1A1A;
+    --text-on-wine: #FFF5EB;
+    --text-on-wine-soft: #FFE8D6;
+    --text-muted-cream: #5A4040;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: var(--wine-deeper);
+  }
+
+  .letter-container {
+    width: 100%; height: 100%;
+    position: relative;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: pan-y;
+  }
+
+  /* ── Pages ── */
+  .page {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 36px 24px;
+    transition: transform 0.65s cubic-bezier(0.4, 0, 0.15, 1),
+                opacity 0.65s cubic-bezier(0.4, 0, 0.15, 1);
+    will-change: transform, opacity;
+    z-index: 1;
+  }
+  .page.active  { transform: translateX(0) scale(1);        opacity: 1; z-index: 10; }
+  .page.left    { transform: translateX(-105%) scale(0.88);  opacity: 0; z-index: 5; }
+  .page.right   { transform: translateX(105%) scale(0.88);   opacity: 0; z-index: 5; }
+
+  /* Backgrounds — higher contrast for text */
+  .bg-wine  { background: linear-gradient(175deg, #5A2530 0%, var(--wine-dark) 45%, var(--wine-deeper) 100%); color: var(--text-on-wine); }
+  .bg-cream { background: #FFFCF7; color: var(--text-on-cream); }
+  .bg-rose  { background: #FFF5F2; color: var(--text-on-cream); }
+  .bg-gold  { background: linear-gradient(175deg, #2E1F14 0%, #1F140C 50%, var(--wine-deeper) 100%); color: var(--gold-light); }
+
+  /* No noise overlay — keeps text crisp */
+
+  /* ── Corner Flourishes ── */
+  .corner { position: absolute; width: 60px; height: 60px; opacity: 0.15; pointer-events: none; z-index: 2; }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: 16px; left: 16px; }
+  .corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+  .corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .corner.br { bottom: 16px; right: 16px; transform: scale(-1,-1); }
+  .corner.light svg { stroke: var(--gold-light); }
+  .corner.dark svg  { stroke: var(--wine); }
+
+  @media(max-width:640px){
+    .corner { width: 40px; height: 40px; }
+    .corner.tl { top: 10px; left: 10px; }
+    .corner.tr { top: 10px; right: 10px; }
+    .corner.bl { bottom: 10px; left: 10px; }
+    .corner.br { bottom: 10px; right: 10px; }
+  }
+
+  /* ── COVER ── */
+  .cover-wrap { text-align: center; max-width: 500px; position: relative; z-index: 3; }
+
+  .cover-badge {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    border-radius: 999px;
+    padding: 10px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 24px;
+    background: rgba(201,169,110,0.08);
+  }
+
+  .cover-anniversary {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 9vw, 52px);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  .cover-anniversary-cursive {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(40px, 12vw, 68px);
+    font-weight: 400;
+    color: var(--gold);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .cover-anniversary-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(15px, 4vw, 19px);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.75;
+    margin-bottom: 28px;
+  }
+
+  .cover-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    color: var(--gold-dim);
+    font-size: 12px;
+    letter-spacing: 4px;
+  }
+  .cover-ornament::before, .cover-ornament::after {
+    content: '';
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  .cover-names {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 6vw, 34px);
+    font-weight: 600;
+    color: var(--text-on-wine);
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .cover-names-amp {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(28px, 8vw, 44px);
+    font-weight: 400;
+    color: var(--gold);
+    display: block;
+    margin: 2px 0;
+  }
+
+  .cover-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 32px;
+    opacity: 0.7;
+  }
+
+  .swipe-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%; transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold-light);
+    opacity: 0.35;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: hintFloat 2.5s ease-in-out infinite;
+    z-index: 3;
+  }
+  .swipe-hint svg { width: 24px; height: 24px; }
+  @keyframes hintFloat {
+    0%,100% { opacity: 0.25; transform: translateX(-50%) translateY(0); }
+    50%     { opacity: 0.55; transform: translateX(-50%) translateY(-5px); }
+  }
+
+  /* ── Particles ── */
+  .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  .gdot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0;
+    animation: rise 7s ease-in-out infinite;
+  }
+  @keyframes rise {
+    0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+    15%  { opacity: 0.45; }
+    85%  { opacity: 0.15; }
+    100% { opacity: 0; transform: translateY(-15vh) scale(1); }
+  }
+
+  /* ── Content Pages ── */
+  .pc { max-width: 520px; width: 100%; position: relative; z-index: 3; }
+
+  .pn {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0.4;
+  }
+  .pn.dark { color: var(--text-on-wine); }
+  .pn.light { color: var(--text-muted-cream); }
+
+  /* MAIN BODY TEXT — big, bold, high contrast */
+  .pt {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(20px, 5.2vw, 26px);
+    font-weight: 500;
+    line-height: 2;
+    letter-spacing: 0.01em;
+  }
+  .pt.dark {
+    color: var(--text-on-wine);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .pt.light {
+    color: var(--text-on-cream);
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+  }
+
+  .pt .hl-wine {
+    color: #B84450;
+    font-weight: 600;
+  }
+  .pt.dark .hl-wine {
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .pt .hl-gold {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Quote text — bigger and bolder */
+  .pq {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 6vw, 32px);
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 24px 0;
+    padding-left: 20px;
+    border-left: 3px solid var(--gold);
+  }
+  .pq.dark {
+    color: var(--gold-light);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .pq.light {
+    color: var(--wine);
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+  }
+
+  .pd {
+    width: 40px; height: 2px;
+    background: var(--gold);
+    margin: 24px 0;
+    opacity: 0.5;
+    border-radius: 1px;
+  }
+
+  .pe {
+    font-size: 30px;
+    text-align: center;
+    margin: 16px 0;
+    display: block;
+  }
+
+  /* ── Final Page ── */
+  .fin-thanks {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(20px, 5vw, 25px);
+    font-weight: 500;
+    color: var(--text-on-wine);
+    line-height: 2;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .fin-label {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(16px, 4vw, 20px);
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 32px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .fin-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 11vw, 56px);
+    font-weight: 700;
+    color: var(--gold);
+    margin: 12px 0 8px;
+    line-height: 1.2;
+    text-shadow: 0 2px 12px rgba(201,169,110,0.3);
+  }
+  .fin-love {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 500;
+    color: var(--text-on-wine);
+    margin-top: 24px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+  .fin-hearts {
+    font-size: 22px;
+    letter-spacing: 10px;
+    margin-top: 20px;
+    opacity: 0.5;
+    color: var(--gold);
+  }
+  .fin-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-top: 28px;
+    opacity: 0.5;
+  }
+
+  /* ── Nav Dots ── */
+  .dots {
+    position: fixed;
+    right: 14px;
+    top: 50%; transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+  }
+  .dot-nav {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.3);
+    border: 1.5px solid rgba(201,169,110,0.4);
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.35s ease;
+  }
+  .dot-nav.on {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: scale(1.4);
+    box-shadow: 0 0 10px rgba(201,169,110,0.6);
+  }
+
+  /* ── Arrow Buttons ── */
+  .arr {
+    position: fixed;
+    top: 50%; transform: translateY(-50%);
+    z-index: 100;
+    background: rgba(201,169,110,0.15);
+    border: 1.5px solid rgba(201,169,110,0.3);
+    color: var(--gold-light);
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .arr:hover { background: rgba(201,169,110,0.3); }
+  .arr.al { left: 12px; }
+  .arr.ar { right: 12px; }
+  .arr:disabled { opacity: 0; pointer-events: none; }
+  .arr svg { width: 20px; height: 20px; }
+
+  @media(max-width:640px){
+    .arr { display: none; }
+    .dots { right: 8px; gap: 6px; }
+    .dot-nav { width: 8px; height: 8px; }
+  }
+
+  /* ── Staggered text entrance ── */
+  .page.active .pc > *,
+  .page.active .cover-wrap > * {
+    animation: fadeUp 0.7s ease-out both;
+  }
+  .page.active .pc > *:nth-child(1),
+  .page.active .cover-wrap > *:nth-child(1) { animation-delay: 0.1s; }
+  .page.active .pc > *:nth-child(2),
+  .page.active .cover-wrap > *:nth-child(2) { animation-delay: 0.2s; }
+  .page.active .pc > *:nth-child(3),
+  .page.active .cover-wrap > *:nth-child(3) { animation-delay: 0.3s; }
+  .page.active .pc > *:nth-child(4),
+  .page.active .cover-wrap > *:nth-child(4) { animation-delay: 0.4s; }
+  .page.active .pc > *:nth-child(5),
+  .page.active .cover-wrap > *:nth-child(5) { animation-delay: 0.5s; }
+  .page.active .pc > *:nth-child(6),
+  .page.active .cover-wrap > *:nth-child(6) { animation-delay: 0.6s; }
+  .page.active .pc > *:nth-child(7),
+  .page.active .cover-wrap > *:nth-child(7) { animation-delay: 0.7s; }
+  .page.active .pc > *:nth-child(8),
+  .page.active .cover-wrap > *:nth-child(8) { animation-delay: 0.8s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Floating hearts on final page */
+  .heart-float {
+    position: absolute;
+    font-size: 18px;
+    color: var(--gold);
+    opacity: 0;
+    animation: heartRise 4.5s ease-in infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes heartRise {
+    0%   { opacity: 0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    15%  { opacity: 0.45; }
+    100% { opacity: 0; transform: translateY(-130px) scale(1) rotate(12deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="letter-container" id="lc">
+
+  <!-- ═══ PAGE 1 — COVER ═══ -->
+  <div class="page bg-wine active" data-i="0">
+    <div class="particles" id="ptc"></div>
+    <div class="corner tl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+
+    <div class="cover-wrap">
+      <div class="cover-badge">Est. 31 March 2025</div>
+      <div class="cover-anniversary">Happy First</div>
+      <div class="cover-anniversary-cursive">Anniversary</div>
+      <div class="cover-anniversary-sub">A letter of love</div>
+      <div class="cover-ornament">✦</div>
+      <div class="cover-names">
+        The Love Story of
+        <span class="cover-names-amp">&</span>
+        Shupu & Bijoo
+      </div>
+      <div class="cover-date">31 · 03 · 2026</div>
+    </div>
+
+    <div class="swipe-hint">
+      <span>Swipe to open</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 2 ═══ -->
+  <div class="page bg-cream right" data-i="1">
+    <div class="corner tl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn light">Page 2 of 10</div>
+      <div class="pt light">
+        It is the day when I met you. You were completely unknown to me. Our worlds were different, distant — like two parallel lines that were never meant to cross.
+      </div>
+      <div class="pd"></div>
+      <div class="pt light">
+        But when I saw you for the first time, I felt a shock inside me. I thought, even though we had never met before, you looked so <span class="hl-wine">close to my heart</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 3 ═══ -->
+  <div class="page bg-wine right" data-i="2">
+    <div class="corner tl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn dark">Page 3 of 10</div>
+      <div class="pt dark">
+        We started talking, and sharing. Our lives were a little different from others. We both are angry birds, so...
+      </div>
+      <span class="pe">🐦 ❤️ 🐦</span>
+      <div class="pt dark">
+        It took 4 months for us to become a couple. Until then, we were like two babies fighting each other for love.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 4 ═══ -->
+  <div class="page bg-rose right" data-i="3">
+    <div class="corner tl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn light">Page 4 of 10</div>
+      <div class="pt light">
+        We still do, and we will always keep doing this. Because as time goes on, my love for you will <span class="hl-wine">never go away</span>.
+      </div>
+      <div class="pd"></div>
+      <div class="pq light">
+        Every day when I see you, I fall for you even more.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 5 ═══ -->
+  <div class="page bg-cream right" data-i="4">
+    <div class="corner tl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn light">Page 5 of 10</div>
+      <div class="pt light">
+        By knowing you love me, you like me — it's a feeling that not even I could explain to God. It's a blessing when I feel this.
+      </div>
+      <div class="pd"></div>
+      <div class="pt light">
+        Your presence, your essence through your voice is crazy. Even if there were one million girls, you <span class="hl-wine">stand out the most</span> in my eyes.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 6 ═══ -->
+  <div class="page bg-gold right" data-i="5">
+    <div class="corner tl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn dark">Page 6 of 10</div>
+      <div class="pt dark">
+        You're the special one, the only one in my heart.
+      </div>
+      <div class="pd" style="opacity:0.3;"></div>
+      <div class="pt dark">
+        Do you remember when we did our first video call? We both were embarrassed to see each other. It was really funny but <span class="hl-gold">so cute</span>.
+      </div>
+      <span class="pe">📹 😊</span>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 7 ═══ -->
+  <div class="page bg-wine right" data-i="6">
+    <div class="corner tl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn dark">Page 7 of 10</div>
+      <div class="pt dark">
+        The nights we spent after seeing each other were magical. There are a lot of times when we fought, we hurt each other — but that's nothing compared to our love and the good times we've shared.
+      </div>
+      <div class="pd" style="opacity:0.35;"></div>
+      <div class="pq dark">
+        We have similarities, we have differences, but each of our specialities makes us the best couple.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 8 ═══ -->
+  <div class="page bg-cream right" data-i="7">
+    <div class="corner tl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn light">Page 8 of 10</div>
+      <div class="pt light">
+        We do get angry, we always have arguments. But at the end, we solve it ourselves.
+      </div>
+      <div class="pd"></div>
+      <div class="pt light">
+        A promise to never leave each other — that is a promise <span class="hl-wine">we will follow forever</span>.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 9 ═══ -->
+  <div class="page bg-rose right" data-i="8">
+    <div class="corner tl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br dark"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc">
+      <div class="pn light">Page 9 of 10</div>
+      <div class="pt light">
+        Every day we spend is special, because when we are older, we will still be talking about these times — saying it was the best time of our lives.
+      </div>
+      <div class="pd"></div>
+      <div class="pt light">
+        Still looking forward to the future. Every moment we spend together is the best. We will fight together for our best moments, for our tears, for the fun we had together.
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE 10 — FINALE ═══ -->
+  <div class="page bg-wine right" data-i="9">
+    <div class="particles" id="ptc2"></div>
+    <div class="corner tl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner tr light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner bl light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="corner br light"><svg viewBox="0 0 72 72" fill="none" stroke-width="1.2"><path d="M2 30 Q2 2 30 2"/><path d="M2 18 Q2 2 18 2"/><circle cx="8" cy="8" r="2" fill="currentColor" stroke="none" opacity=".5"/></svg></div>
+    <div class="pc" style="text-align:center;">
+      <div class="pn dark">Page 10 of 10</div>
+      <div class="fin-thanks">
+        In the end, thank you for coming into my life. Thank you for meeting me that day.
+      </div>
+      <div class="pd" style="margin:28px auto;opacity:0.3;"></div>
+      <div class="fin-label">Happy First Anniversary</div>
+      <div class="fin-name">Shaptaparna</div>
+      <div class="fin-love">I love you so much</div>
+      <div class="fin-hearts">♥ ♥ ♥ ♥ ♥</div>
+      <div class="fin-date">31 · 03 · 2026</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Nav Dots -->
+<div class="dots" id="dots"></div>
+
+<!-- Arrows -->
+<button class="arr al" id="pb" disabled aria-label="Previous page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+</button>
+<button class="arr ar" id="nb" aria-label="Next page">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  const P = document.querySelectorAll('.page');
+  const N = P.length;
+  let cur = 0, busy = false;
+
+  const dc = document.getElementById('dots');
+  for(let i=0;i<N;i++){
+    const d = document.createElement('button');
+    d.className = 'dot-nav'+(i===0?' on':'');
+    d.setAttribute('aria-label','Page '+(i+1));
+    d.onclick = ()=> go(i);
+    dc.appendChild(d);
+  }
+
+  function spawn(id){
+    const c = document.getElementById(id);
+    if(!c) return;
+    for(let i=0;i<14;i++){
+      const e = document.createElement('div');
+      e.className = 'gdot';
+      e.style.left = Math.random()*100+'%';
+      e.style.animationDelay = Math.random()*7+'s';
+      e.style.animationDuration = (5+Math.random()*5)+'s';
+      const s = 2+Math.random()*3;
+      e.style.width = s+'px';
+      e.style.height = s+'px';
+      c.appendChild(e);
+    }
+  }
+  spawn('ptc');
+  spawn('ptc2');
+
+  // Hearts on last page
+  (function(){
+    const pg = P[9];
+    for(let i=0;i<5;i++){
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = '♥';
+      h.style.left = (15+Math.random()*70)+'%';
+      h.style.bottom = (5+Math.random()*20)+'%';
+      h.style.animationDelay = Math.random()*4+'s';
+      h.style.animationDuration = (3.5+Math.random()*3)+'s';
+      h.style.fontSize = (14+Math.random()*10)+'px';
+      pg.appendChild(h);
+    }
+  })();
+
+  function go(t){
+    if(busy || t===cur || t<0 || t>=N) return;
+    busy = true;
+    const dir = t > cur ? 1 : -1;
+
+    P[cur].classList.remove('active');
+    P[cur].classList.add(dir>0?'left':'right');
+
+    P[t].classList.remove('left','right');
+    P[t].classList.add('active');
+
+    dc.children[cur].classList.remove('on');
+    dc.children[t].classList.add('on');
+
+    cur = t;
+    document.getElementById('pb').disabled = cur===0;
+    document.getElementById('nb').disabled = cur===N-1;
+
+    setTimeout(()=>{ busy=false; }, 680);
+  }
+
+  const next = ()=> go(cur+1);
+  const prev = ()=> go(cur-1);
+
+  document.getElementById('pb').onclick = prev;
+  document.getElementById('nb').onclick = next;
+
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') next();
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') prev();
+  });
+
+  let sx=0, sy=0, st=0;
+  const lc = document.getElementById('lc');
+
+  lc.addEventListener('touchstart', e=>{
+    sx=e.touches[0].clientX;
+    sy=e.touches[0].clientY;
+    st=Date.now();
+  }, {passive:true});
+
+  lc.addEventListener('touchend', e=>{
+    const dx = sx - e.changedTouches[0].clientX;
+    const dy = sy - e.changedTouches[0].clientY;
+    if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>40 && Date.now()-st<600){
+      dx>0 ? next() : prev();
+    }
+  }, {passive:true});
+
+  let md=false, mx=0;
+  lc.addEventListener('mousedown', e=>{ md=true; mx=e.clientX; e.preventDefault(); });
+  lc.addEventListener('mousemove', e=>{ if(md) e.preventDefault(); });
+  lc.addEventListener('mouseup', e=>{
+    if(!md) return; md=false;
+    const d = mx - e.clientX;
+    if(Math.abs(d)>50) d>0 ? next() : prev();
+  });
+  lc.addEventListener('mouseleave', ()=>{ md=false; });
+
+  let wt;
+  lc.addEventListener('wheel', e=>{
+    e.preventDefault();
+    clearTimeout(wt);
+    wt = setTimeout(()=>{
+      if(e.deltaY>20||e.deltaX>20) next();
+      else if(e.deltaY<-20||e.deltaX<-20) prev();
+    }, 60);
+  }, {passive:false});
+
+})();
+</script>
+
+</body>
+</html>
